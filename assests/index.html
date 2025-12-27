@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Paceman</title>
+  <style>
+    html,body{height:100%;margin:0}
+    body{display:flex;align-items:center;justify-content:center;background:#000}
+    canvas{image-rendering:pixelated;border:6px solid #222;background:#000}
+    .hud{position:fixed;left:12px;top:12px;color:#fff;font-family:sans-serif;display:flex;gap:12px;align-items:center}
+    .hud .scoreValue{font-weight:700;margin-left:6px}
+    #resetBtn{background:#333;color:#fff;border:1px solid #444;padding:6px 8px;border-radius:4px;cursor:pointer}
+    .ranking{position:fixed;right:12px;top:12px;color:#fff;font-family:sans-serif;background:rgba(0,0,0,0.5);padding:8px 10px;border-radius:6px;min-width:160px}
+    .ranking h4{margin:0 0 6px 0;font-size:14px}
+    .ranking ol{margin:0;padding-left:18px}
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <div>Player: <span class="playerName">—</span></div>
+    <div>Score: <span class="scoreValue">0</span></div>
+    <div>Lives: <span class="livesValue">3</span></div>
+    <button id="resetBtn">Restart</button>
+  </div>
+  <div id="ranking" class="ranking">
+    <h4>All-time Ranking</h4>
+    <ol id="rankingList"><li>—</li></ol>
+  </div>
+  <canvas id="screen" width="560" height="620"></canvas>
+  <script src="paceman.js"></script>
+  <script src="ghost.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
